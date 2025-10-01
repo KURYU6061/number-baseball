@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>숫자야구</title>
+
+    <link rel="stylesheet" href="css/number-baseball.css">
+  </head>
+
+  <body>
+    <div class="game-container">
+      <h1>⚾ 숫자야구 게임</h1>
+      <div class="instruction">
+        🎯 4자리 숫자를 맞춰보세요!<br>
+        • 중복 없는 1-9 숫자만 사용<br>
+        • 🔴 스트라이크: 숫자와 위치가 모두 맞음<br>
+        • 🔵 볼: 숫자는 맞지만 위치가 틀림<br>
+        • ⚫ 아웃: 숫자가 전혀 없음<br>
+        • 🏆 목표: 10번 안에 4 스트라이크(홈런) 달성!
+      </div>
+
+      <form id="form">
+        <input type="text" id="input" placeholder="예: 1234" maxlength="4" autocomplete="off">
+        <button type="submit">⚾ 투구!</button>
+      </form>
+      
+      <div id="logs"></div>
+    </div>
+
+    <script src="js/number-baseball.js"></script>
+  </body>
+</html>

@@ -1,0 +1,365 @@
+/* 숫자야구 게임 스타일 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: #333;
+}
+
+.game-container {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+    animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    color: #4a5568;
+    margin-bottom: 10px;
+    font-size: 2.5em;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.instruction {
+    color: #718096;
+    margin-bottom: 30px;
+    font-size: 1.1em;
+    line-height: 1.6;
+    background: #f7fafc;
+    padding: 15px;
+    border-radius: 10px;
+    border-left: 4px solid #4299e1;
+}
+
+.game-status {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.status-item {
+    background: linear-gradient(135deg, #4299e1, #3182ce);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(66, 153, 225, 0.3);
+    flex: 1;
+    min-width: 120px;
+}
+
+.status-value {
+    font-size: 1.2em;
+    font-weight: 700;
+    color: #ffd700;
+}
+
+#form {
+    margin-bottom: 30px;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+#input {
+    padding: 15px 20px;
+    border: 3px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 1.4em;
+    width: 200px;
+    text-align: center;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    background: #f7fafc;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+#input:focus {
+    border-color: #4299e1;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+    transform: translateY(-2px);
+}
+
+#input::placeholder {
+    color: #a0aec0;
+    font-weight: 400;
+    letter-spacing: normal;
+}
+
+button {
+    background: linear-gradient(135deg, #48bb78, #38a169);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 12px;
+    font-size: 1.2em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(72, 187, 120, 0.3);
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(72, 187, 120, 0.4);
+}
+
+button:active {
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    background: #a0aec0;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+#logs {
+    margin-top: 30px;
+    max-height: 400px;
+    overflow-y: auto;
+    background: #f7fafc;
+    border-radius: 12px;
+    padding: 20px;
+    border: 2px solid #e2e8f0;
+}
+
+.log-entry {
+    background: white;
+    margin-bottom: 10px;
+    padding: 15px;
+    border-radius: 10px;
+    border-left: 4px solid #4299e1;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: fadeInUp 0.3s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.log-attempt {
+    font-weight: 600;
+    color: #2d3748;
+    font-size: 1.1em;
+    letter-spacing: 0.1em;
+}
+
+.log-result {
+    font-weight: 700;
+    font-size: 1em;
+}
+
+.strike {
+    color: #e53e3e;
+    background: #fed7d7;
+    padding: 4px 8px;
+    border-radius: 6px;
+    margin: 0 2px;
+}
+
+.ball {
+    color: #3182ce;
+    background: #bee3f8;
+    padding: 4px 8px;
+    border-radius: 6px;
+    margin: 0 2px;
+}
+
+.out {
+    color: #718096;
+    background: #edf2f7;
+    padding: 4px 8px;
+    border-radius: 6px;
+    margin: 0 2px;
+}
+
+.game-result {
+    margin-top: 30px;
+    padding: 30px;
+    border-radius: 15px;
+    font-size: 1.5em;
+    font-weight: 700;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    animation: celebration 0.8s ease-out;
+}
+
+.win {
+    background: linear-gradient(135deg, #48bb78, #38a169);
+    color: white;
+    box-shadow: 0 8px 16px rgba(72, 187, 120, 0.3);
+}
+
+.lose {
+    background: linear-gradient(135deg, #e53e3e, #c53030);
+    color: white;
+    box-shadow: 0 8px 16px rgba(229, 62, 62, 0.3);
+}
+
+@keyframes celebration {
+    0% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.restart-btn {
+    background: linear-gradient(135deg, #4299e1, #3182ce);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: all 0.3s ease;
+}
+
+.restart-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(66, 153, 225, 0.4);
+}
+
+.answer-reveal {
+    margin-top: 15px;
+    padding: 15px;
+    background: #2d3748;
+    color: #ffd700;
+    border-radius: 10px;
+    font-size: 1.2em;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 600px) {
+    .game-container {
+        padding: 20px;
+        margin: 10px;
+    }
+    
+    h1 {
+        font-size: 2em;
+    }
+    
+    #form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    #input {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    
+    button {
+        width: 100%;
+    }
+    
+    .game-status {
+        flex-direction: column;
+    }
+    
+    .log-entry {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+}
+
+/* 다크모드 지원 */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+    }
+    
+    .game-container {
+        background: rgba(45, 55, 72, 0.95);
+        color: #e2e8f0;
+    }
+    
+    h1 {
+        color: #e2e8f0;
+    }
+    
+    .instruction {
+        background: #2d3748;
+        color: #a0aec0;
+        border-left-color: #63b3ed;
+    }
+    
+    #input {
+        background: #2d3748;
+        border-color: #4a5568;
+        color: #e2e8f0;
+    }
+    
+    #input:focus {
+        background: #4a5568;
+        border-color: #63b3ed;
+    }
+    
+    #logs {
+        background: #2d3748;
+        border-color: #4a5568;
+    }
+    
+    .log-entry {
+        background: #4a5568;
+        border-left-color: #63b3ed;
+        color: #e2e8f0;
+    }
+}
